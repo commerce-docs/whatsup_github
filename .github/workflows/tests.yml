@@ -2,13 +2,14 @@ name: Test the code
 on: [pull_request]
 permissions:
   contents: read
-  pull-requests: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
-    - uses: ruby/setup-ruby@v1
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      with:
+        persist-credentials: false
+    - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         bundler-cache: true # runs 'bundle install' and caches installed gems automatically
     - run: bundle exec rake
