@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.2
+
+### Bug fixes
+
+- Preserved asterisks in `whatsnew` descriptions, so wildcard identifiers such as `MAGENTO_DC_*`, Markdown emphasis, inline code, links, and leading `*` list markers are no longer altered. Only carriage returns are removed.
+
 ## 2.1.1
 
 ### Bug fixes
