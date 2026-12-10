@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'yaml'
+require 'whatsup_github/config_reader'
+require 'whatsup_github/row'
 require 'whatsup_github/yaml_formatter'
 
 RSpec.describe WhatsupGithub::YAMLFormatter do
@@ -54,5 +56,21 @@ RSpec.describe WhatsupGithub::YAMLFormatter do
   it 'renders an empty entries list without error' do
     output = described_class.new.generate_output_from([])
     expect(YAML.safe_load(output)['entries']).to eq([])
+  end
+
+  it 'preserves asterisks from a parsed row description' do
+    config = instance_double(WhatsupGithub::Config, labels: [], magic_word: 'whatsnew')
+    allow(WhatsupGithub::Config).to receive(:instance).and_return(config)
+    row = WhatsupGithub::Row.new(
+      pr_body: "whatsnew\r\n* Added [MAGENTO_DC_*](https://example.com/MAGENTO_DC_*) and `MAGENTO_DC_*`\r\n",
+      date: '2026-09-01',
+      pr_labels: []
+    )
+
+    output = described_class.new.generate_output_from([row])
+
+    expect(YAML.safe_load(output)['entries'].first['description']).to eq(
+      '* Added [MAGENTO_DC_*](https://example.com/MAGENTO_DC_*) and `MAGENTO_DC_*`'
+    )
   end
 end
