@@ -6,6 +6,10 @@
 
 - Preserved asterisks in `whatsnew` descriptions, so wildcard identifiers such as `MAGENTO_DC_*`, Markdown emphasis, inline code, links, and leading `*` list markers are no longer altered. Only carriage returns are removed.
 
+### Maintenance
+
+- Updated `addressable` to 2.10.0 and `rack` to 3.2.9 to address reported security vulnerabilities
+
 ## 2.1.1
 
 ### Bug fixes
