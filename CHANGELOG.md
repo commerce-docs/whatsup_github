@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.2
+
+### Bug fixes
+
+- Preserved asterisks in `whatsnew` descriptions, so wildcard identifiers such as `MAGENTO_DC_*`, Markdown emphasis, inline code, links, and leading `*` list markers are no longer altered. Only carriage returns are removed.
+
+### Maintenance
+
+- Updated `addressable` to 2.10.0 and `rack` to 3.2.9 to address reported security vulnerabilities
+- Updated Ruby to 3.4.13 for upstream security fixes
+- Pinned test workflow actions to commit SHAs, disabled persisted checkout credentials, and removed an unused permission
+- Added Dependabot updates for Bundler and GitHub Actions with a 7-day cooldown
+
 ## 2.1.1
 
 ### Bug fixes

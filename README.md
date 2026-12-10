@@ -51,6 +51,11 @@ The fields below describe each row, as produced for the `yaml` and `custom` form
 Text for `description` is taken from individual pull request's description (same as body).
 The text must follow the `whatsnew` keyword and be located at the end.
 
+Each non-empty line is trimmed, and lines are joined with `<br/>`.
+Carriage returns and blank lines are removed. Other characters, including asterisks in
+wildcard identifiers such as `MAGENTO_DC_*`, Markdown emphasis, inline code, links, and list markers,
+are preserved as written.
+
 Example:
 
 ```console

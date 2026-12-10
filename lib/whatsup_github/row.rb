@@ -63,7 +63,7 @@ module WhatsupGithub
       description_splited = body.split(magic_word)[-1]
       # Convert new line separators to <br> tags
       newline_splited = description_splited.split("\n")
-      cleaned_array = newline_splited.map { |e| e.delete "\r\*" }
+      cleaned_array = newline_splited.map { |e| e.delete "\r" }
       cleaned_array.delete('')
       striped_array = cleaned_array.map(&:strip)
       striped_array.join('<br/>')
