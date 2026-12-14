@@ -12,6 +12,7 @@
 - Updated Ruby to 3.4.13 for upstream security fixes
 - Pinned test workflow actions to commit SHAs, disabled persisted checkout credentials, and removed an unused permission
 - Added Dependabot updates for Bundler and GitHub Actions with a 7-day cooldown
+- Moved development dependencies from the gemspec to the `Gemfile` and resolved RuboCop offenses
 
 ## 2.1.1
 

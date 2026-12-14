@@ -30,7 +30,7 @@ module WhatsupGithub
         dist_file = File.expand_path("../template/#{File.basename(@file)}", __dir__)
         FileUtils.cp dist_file, @file
       end
-      @config = YAML.safe_load(File.read(@file), permitted_classes: [Symbol])
+      @config = YAML.safe_load_file(@file, permitted_classes: [Symbol])
       return {} unless @config
 
       @config
