@@ -49,7 +49,7 @@ RSpec.describe 'CLI integration' do
   end
 
   def read_output
-    YAML.safe_load(File.read('tmp/whats-new.yml'))
+    YAML.safe_load_file('tmp/whats-new.yml')
   end
 
   describe 'the executable' do

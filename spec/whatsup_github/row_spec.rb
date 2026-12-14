@@ -83,7 +83,26 @@ RSpec.describe WhatsupGithub::Row do
 
   describe '#description' do
     it 'parses the body after the magic word into <br/>-joined lines' do
-      expect(build_row.description).to eq('Added a thing<br/>Fixed another')
+      expect(build_row.description).to eq('* Added a thing<br/>* Fixed another')
+    end
+
+    it 'preserves literal asterisks in identifiers, links, inline code, and emphasis' do
+      body = <<~BODY
+        whatsnew
+        Added [MAGENTO_DC_* variables](https://example.com/docs?filter=MAGENTO_DC_*) for `MAGENTO_DC_*`.
+        Set MAGENTO_DC_* values with *care* and **caution**.
+      BODY
+
+      expect(build_row(pr_body: body).description).to eq(
+        'Added [MAGENTO_DC_* variables](https://example.com/docs?filter=MAGENTO_DC_*) for `MAGENTO_DC_*`.<br/>' \
+        'Set MAGENTO_DC_* values with *care* and **caution**.'
+      )
+    end
+
+    it 'removes carriage returns and blank lines, and trims each line' do
+      body = "whatsnew\r\n  * Use MAGENTO_DC_*  \r\n\r\n\n* Keep **bold**\r\n"
+
+      expect(build_row(pr_body: body).description).to eq('* Use MAGENTO_DC_*<br/>* Keep **bold**')
     end
 
     it 'warns and returns a message when the magic word is missing from the body' do
@@ -97,7 +116,7 @@ RSpec.describe WhatsupGithub::Row do
   describe '#to_h' do
     it 'returns the full raw field set' do
       expect(build_row.to_h).to eq(
-        'description' => 'Added a thing<br/>Fixed another',
+        'description' => '* Added a thing<br/>* Fixed another',
         'versions' => '2.4',
         'type' => 'technical, 2.4',
         'date' => '2026-09-01',
